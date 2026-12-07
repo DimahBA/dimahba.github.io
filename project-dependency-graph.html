@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-case="dependency-graph">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Redesigning Cybershen’s Dependency Graph — Dimah</title>
+	<meta name="description" content="A UX and UI engineering case study on mapping, tracing, and comparing the dependencies that keep an organization running." />
+	<meta name="theme-color" content="#d9e9ef" />
+	<link rel="canonical" href="https://dimahba.github.io/project-dependency-graph.html" />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="Buttercup Café" />
+	<meta property="og:title" content="Redesigning Cybershen’s Dependency Graph" />
+	<meta property="og:description" content="An interactive map for exploring what an organization relies on and what could be affected when something fails." />
+	<meta property="og:url" content="https://dimahba.github.io/project-dependency-graph.html" />
+	<link rel="icon" href="static/PixelArt/myChibi-cropped.png" type="image/png" />
+	<link rel="apple-touch-icon" href="static/PixelArt/myChibi-cropped.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" />
+	<link rel="stylesheet" href="css/base.css" />
+	<link rel="stylesheet" href="css/components.css" />
+	<link rel="stylesheet" href="css/lightbox.css" />
+	<link rel="stylesheet" href="css/case-scroll.css" />
+	<script>document.documentElement.classList.add("js");</script>
+	<script type="module" src="js/case-scroll.js"></script>
+	<script type="module" src="js/dependency-graph.js"></script>
+</head>
+
+<body>
+	<a class="skip-link" href="#overview">Skip to content</a>
+	<div class="progress t-blue" data-progress aria-hidden="true"></div>
+	<nav class="rail t-blue" data-rail aria-label="Sections">
+		<a class="rail__link" href="#overview"><span class="rail__dot"></span>Business impact</a>
+		<a class="rail__link" href="#assets"><span class="rail__dot"></span>Asset inventory</a>
+		<a class="rail__link" href="#dependencies"><span class="rail__dot"></span>Dependencies</a>
+		<a class="rail__link" href="#problem"><span class="rail__dot"></span>The problem</a>
+		<a class="rail__link" href="#challenge"><span class="rail__dot"></span>The challenge</a>
+		<a class="rail__link" href="#redesign"><span class="rail__dot"></span>The redesign</a>
+		<a class="rail__link" href="#comparison"><span class="rail__dot"></span>Comparing chains</a>
+		<a class="rail__link" href="#analysis"><span class="rail__dot"></span>Analyzing impact</a>
+		<a class="rail__link" href="#outcome"><span class="rail__dot"></span>Launch &amp; evaluation</a>
+	</nav>
+
+	<main data-scroller>
+		<section class="screen screen--hero screen--graph-blue t-blue" id="top" data-screen aria-labelledby="page-title">
+			<div class="back-row">
+				<a class="back" href="project-cybershen-showcase.html">
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					Back to internship projects
+				</a>
+			</div>
+			<div class="screen__inner hero graph-hero">
+				<div class="hero__lede" data-reveal>
+					<h1 class="hero__title" id="page-title">Designing an Interactive Graph Visualization</h1>
+					<p class="hero__deck">Companies need to know which activities would suffer during a disruption. At Cybershen, I redesigned the graph that connects those activities to the people, systems, and equipment behind them.</p>
+				</div>
+				<figure class="hero__art" data-no-zoom data-reveal style="--in-delay: 90ms">
+					<img src="static/projects/cybershen/dependency-graph-hero.png" width="1536" height="1024" alt="A sketched dependency graph with four assets connected to a workstation marked by a double ring." />
+				</figure>
+				<dl class="credits" data-reveal style="--in-delay: 150ms">
+					<div class="credits__row"><dt class="eyebrow">Role</dt><dd>R&amp;D UI/UX Engineer</dd></div>
+					<div class="credits__row"><dt class="eyebrow">Work</dt><dd>Research, interaction design, visual framework, UI engineering</dd></div>
+					<div class="credits__row"><dt class="eyebrow">Context</dt><dd>Cybershen · M2 internship · 2026</dd></div>
+				</dl>
+			</div>
+			<a class="readon" href="#overview">
+				Read the case study
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</a>
+		</section>
+
+		<section class="screen screen--cream" id="overview" data-screen aria-labelledby="overview-title">
+			<div class="screen__inner split split--intro">
+				<div class="split__text" data-reveal>
+					<header class="screen__head">
+						<p class="eyebrow">Business context</p>
+						<h2 class="screen__title--lg" id="overview-title">Business Impact Analysis</h2>
+					</header>
+					<p class="screen__body">Business Impact Analysis (BIA) helps a company understand what would happen if one of its activities stopped. It identifies who would be affected, how the consequences would grow over time, and what the activity needs to resume.</p>
+					<p class="screen__body">Consider a clinic that loses access to its appointments. A short interruption might delay a few bookings. A day without the calendar could leave reception with a backlog of patients to call. Knowing that helps the clinic decide what to restore first.</p>
+				</div>
+				<figure class="plate paper stitch graph-example" data-reveal style="--in-delay: 80ms">
+					<figcaption>A disruption at a fictional clinic</figcaption>
+					<ol class="graph-example__chain bia-impact">
+						<li><small>Resource unavailable</small>The shared database goes offline</li>
+						<li><small>Activity interrupted</small>Reception loses access to the calendar</li>
+						<li><small>Business impact</small>Patients wait longer for appointments</li>
+					</ol>
+				</figure>
+			</div>
+		</section>
+
+		<section class="screen screen--graph-blue t-blue screen--tight" id="assets" data-screen aria-labelledby="assets-title">
+			<div class="screen__inner">
+				<header class="screen__head" data-reveal>
+					<p class="eyebrow">Cybershen’s BIA module</p>
+					<h2 class="screen__title--lg" id="assets-title">Four ways to classify an asset</h2>
+					<p class="screen__body">Each organization builds its own inventory. An asset can be an activity, a piece of software, a team, or physical equipment. The category groups similar assets. Its type describes what it is, and its criticality tier records how important it is to the organization.</p>
+				</header>
+				<div class="asset-inventory" data-reveal>
+					<fieldset class="asset-picker">
+						<legend>Explore the clinic’s example assets</legend>
+						<label class="asset-choice"><input type="radio" name="clinic-asset" value="process" checked /><span class="asset-mark asset-mark--process" aria-hidden="true"></span><span><strong>Business processes</strong><small>Appointment scheduling</small></span></label>
+						<label class="asset-choice"><input type="radio" name="clinic-asset" value="it" /><span class="asset-mark asset-mark--it" aria-hidden="true"></span><span><strong>IT</strong><small>Booking app</small></span></label>
+						<label class="asset-choice"><input type="radio" name="clinic-asset" value="hr" /><span class="asset-mark asset-mark--hr" aria-hidden="true"></span><span><strong>Human resources</strong><small>Reception team</small></span></label>
+						<label class="asset-choice"><input type="radio" name="clinic-asset" value="physical" /><span class="asset-mark asset-mark--physical" aria-hidden="true"></span><span><strong>Physical assets</strong><small>Backup power supply</small></span></label>
+					</fieldset>
+					<article class="asset-record paper stitch" data-domain="process">
+						<p class="eyebrow">Example asset record</p>
+						<h3>Appointment scheduling</h3>
+						<p>The clinic needs this process to book and change appointments.</p>
+						<dl><div><dt>Category</dt><dd>Business processes</dd></div><div><dt>Type</dt><dd>Service delivery</dd></div><div><dt>Criticality</dt><dd>High</dd></div><div><dt>Status</dt><dd>Active</dd></div><div><dt>Location</dt><dd>Reception</dd></div><div><dt>Single point of failure</dt><dd>No</dd></div></dl>
+					</article>
+					<article class="asset-record paper stitch" data-domain="it">
+						<p class="eyebrow">Example asset record</p>
+						<h3>Booking app</h3>
+						<p>Reception uses this application to manage the appointment calendar.</p>
+						<dl><div><dt>Category</dt><dd>IT</dd></div><div><dt>Type</dt><dd>Application</dd></div><div><dt>Criticality</dt><dd>High</dd></div><div><dt>Status</dt><dd>Active</dd></div><div><dt>Location</dt><dd>Main site</dd></div><div><dt>Single point of failure</dt><dd>Yes</dd></div></dl>
+					</article>
+					<article class="asset-record paper stitch" data-domain="hr">
+						<p class="eyebrow">Example asset record</p>
+						<h3>Reception team</h3>
+						<p>The team takes booking requests and enters them in the app.</p>
+						<dl><div><dt>Category</dt><dd>Human resources</dd></div><div><dt>Type</dt><dd>Team</dd></div><div><dt>Criticality</dt><dd>High</dd></div><div><dt>Status</dt><dd>Active</dd></div><div><dt>Location</dt><dd>Reception</dd></div><div><dt>Single point of failure</dt><dd>No</dd></div></dl>
+					</article>
+					<article class="asset-record paper stitch" data-domain="physical">
+						<p class="eyebrow">Example asset record</p>
+						<h3>Backup power supply</h3>
+						<p>Backup power keeps local equipment running during a short outage.</p>
+						<dl><div><dt>Category</dt><dd>Physical assets</dd></div><div><dt>Type</dt><dd>Power system</dd></div><div><dt>Criticality</dt><dd>Medium</dd></div><div><dt>Status</dt><dd>Active</dd></div><div><dt>Location</dt><dd>Equipment room</dd></div><div><dt>Single point of failure</dt><dd>No</dd></div></dl>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen screen--cream" id="dependencies" data-screen aria-labelledby="dependencies-title">
+			<div class="screen__inner split split--intro">
+				<div class="split__text" data-reveal>
+					<header class="screen__head">
+						<p class="eyebrow">From inventory to graph</p>
+						<h2 class="screen__title--lg" id="dependencies-title">A dependency connects two assets</h2>
+					</header>
+					<p class="screen__body">The clinic records which asset relies on which. It also describes the relationship itself. A hard dependency means the activity needs that asset to function. A soft dependency means it can continue with some loss of capability.</p>
+					<p class="screen__body">These records became the inputs to my redesign. Each asset became a node. Each dependency became an arrow pointing to the asset it relies on.</p>
+				</div>
+				<figure class="plate paper stitch graph-example" data-reveal>
+					<figcaption>One relationship in the clinic’s model</figcaption>
+					<ol class="graph-example__chain">
+						<li>Appointment scheduling</li>
+						<li>Booking app</li>
+					</ol>
+					<p>The scheduling process depends on the booking app.</p>
+					<dl class="dependency-fields"><div><dt>Category</dt><dd>Functional</dd></div><div><dt>Strength</dt><dd>Hard</dd></div><div><dt>Link criticality</dt><dd>High</dd></div></dl>
+				</figure>
+			</div>
+		</section>
+
+		<section class="screen screen--dark" id="problem" data-screen aria-labelledby="problem-title">
+			<div class="screen__inner">
+				<header class="screen__head" data-reveal>
+					<p class="eyebrow">The problem</p>
+					<h2 class="screen__title--lg" id="problem-title">The existing graph was hard to read</h2>
+					<p class="screen__body">My audit found basic problems with the existing view. Nodes overlapped, links had no arrows, and the palette did little to identify asset categories. Following a single dependency could already take work.</p>
+				</header>
+				<div class="deck">
+					<article class="brief paper stitch graph-note" data-reveal style="--in-delay: 80ms">
+						<h3>Overlapping assets</h3>
+						<p>When nodes sat on top of each other, individual assets and their connections were difficult to inspect.</p>
+					</article>
+					<article class="brief paper stitch graph-note" data-reveal style="--in-delay: 150ms">
+						<h3>Missing direction</h3>
+						<p>A line showed that two assets were connected. Without an arrow, it was hard to tell which one relied on the other.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen screen--cream" id="challenge" data-screen aria-labelledby="challenge-title">
+			<div class="screen__inner">
+				<header class="screen__head" data-reveal>
+					<p class="eyebrow">The design challenge</p>
+					<h2 class="screen__title--lg" id="challenge-title">A readable overview and a way to dig deeper</h2>
+					<p class="screen__body">Assets carry details such as type and criticality. Even a single connection has a direction and a strength. Showing all those details at once can make it harder to follow the relationships that brought someone to the graph.</p>
+				</header>
+				<p class="screen__pull" data-reveal style="--in-delay: 80ms">How much should the graph show at a glance, and how can someone narrow it when a specific question comes up?</p>
+			</div>
+		</section>
+
+		<section class="screen screen--graph-blue t-blue" id="redesign" data-screen aria-labelledby="redesign-title">
+			<div class="screen__inner">
+				<header class="screen__head" data-reveal>
+					<p class="eyebrow">The redesigned experience</p>
+					<h2 class="screen__title--lg" id="redesign-title">From reading the map to following a chain</h2>
+					<p class="screen__body">I paired color with shape to distinguish broad asset categories and used icons for more specific types. Arrows give each link a direction. Details such as physical locations can be brought into view when they are relevant.</p>
+				</header>
+				<div class="deck">
+					<article class="brief paper stitch graph-note" data-reveal style="--in-delay: 80ms">
+						<h3>Explore the overview</h3>
+						<p>The default layout reveals clusters and hubs. Hovering highlights an asset’s direct connections and dims the rest.</p>
+					</article>
+					<article class="brief paper stitch graph-note" data-reveal style="--in-delay: 130ms">
+						<h3>Follow a chain</h3>
+						<p>Select an asset, switch to the hierarchical layout, and use the depth control to choose how many levels to see.</p>
+					</article>
+					<article class="brief paper stitch graph-note" data-reveal style="--in-delay: 180ms">
+						<h3>Focus on a business process</h3>
+						<p>The dedicated view starts from business processes and lays out their dependencies so you can see what keeps each process running.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen screen--cream screen--tight" id="comparison" data-screen aria-labelledby="comparison-title">
+			<div class="screen__inner">
+				<header class="screen__head" data-reveal>
+					<h2 class="screen__title--lg" id="comparison-title">Comparing dependency chains</h2>
+					<p class="screen__body">Suppose the clinic selects scheduling and billing. What do they share, and what does each process rely on? I designed two views for the same selection so people could see shared assets and follow each chain when crossing lines got in the way.</p>
+				</header>
+				<div class="graph-comparison" data-reveal style="--in-delay: 80ms">
+					<figure class="plate paper stitch graph-plate">
+						<h3>Merged view</h3>
+						<div class="graph-plate__map t-blue" data-graph-map aria-hidden="true">
+							<canvas></canvas>
+							<span class="graph-node graph-node--root" data-node="schedule" data-depends-on="booking">Scheduling</span>
+							<span class="graph-node graph-node--root" data-node="billing" data-depends-on="payments">Billing</span>
+							<span class="graph-node" data-node="booking" data-depends-on="database sign-in">Booking app</span>
+							<span class="graph-node" data-node="payments" data-depends-on="database sign-in">Billing app</span>
+							<span class="graph-node graph-node--shared" data-node="database">Database</span>
+							<span class="graph-node graph-node--shared" data-node="sign-in">Sign-in</span>
+						</div>
+						<figcaption>Both chains share a database and a sign-in service. Each shared asset appears once.</figcaption>
+					</figure>
+					<figure class="plate paper stitch graph-plate">
+						<h3>Split view</h3>
+						<div class="graph-plate__split t-blue" aria-hidden="true">
+							<div class="graph-plate__map graph-plate__map--branch" data-graph-map>
+								<canvas></canvas>
+								<span class="graph-node graph-node--root" data-node="schedule" data-depends-on="booking">Scheduling</span>
+								<span class="graph-node" data-node="booking" data-depends-on="database sign-in">Booking app</span>
+								<span class="graph-node graph-node--shared" data-node="database">Database</span>
+								<span class="graph-node graph-node--shared" data-node="sign-in">Sign-in</span>
+							</div>
+							<div class="graph-plate__map graph-plate__map--branch" data-graph-map>
+								<canvas></canvas>
+								<span class="graph-node graph-node--root" data-node="billing" data-depends-on="payments">Billing</span>
+								<span class="graph-node" data-node="payments" data-depends-on="database sign-in">Billing app</span>
+								<span class="graph-node graph-node--shared" data-node="database">Database</span>
+								<span class="graph-node graph-node--shared" data-node="sign-in">Sign-in</span>
+							</div>
+						</div>
+						<figcaption>Each process gets its own graph. Shared assets appear in both chains, so the paths stay easy to trace.</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen screen--dark" id="analysis" data-screen aria-labelledby="analysis-title">
+			<div class="screen__inner">
+				<header class="screen__head" data-reveal>
+					<p class="eyebrow">Analysis tools</p>
+					<h2 class="screen__title--lg" id="analysis-title">Checking the model and tracing impact</h2>
+					<p class="screen__body">The graph can highlight findings directly on the assets and links they concern. The findings are based on the relationships the organization has recorded.</p>
+				</header>
+				<div class="deck">
+					<article class="brief paper stitch graph-note" data-reveal style="--in-delay: 80ms">
+						<h3>Criticality consistency</h3>
+						<p>If a critical process relies on an asset rated less critical, the graph flags the mismatch for review.</p>
+					</article>
+					<article class="brief paper stitch graph-note" data-reveal style="--in-delay: 150ms">
+						<h3>Vulnerability propagation</h3>
+						<p>If the shared database has a known vulnerability, the graph traces which apps and processes could be affected and shows where the risk originated.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen screen--cream" id="outcome" data-screen aria-labelledby="outcome-title">
+			<div class="screen__inner">
+				<header class="screen__head" data-reveal>
+					<p class="eyebrow">Launch and evaluation</p>
+					<h2 class="screen__title--lg" id="outcome-title">The redesigned graph shipped</h2>
+					<p class="screen__body">The graph went into production at Cybershen. I benchmarked rendering on synthetic graphs of increasing size and found that hover highlighting was the most expensive interaction I measured.</p>
+				</header>
+				<p class="screen__body" data-reveal style="--in-delay: 80ms">A task-based usability study would show how people interpret the graph and choose views during a real investigation.</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="outro graph-outro t-blue">
+		<div class="screen__inner">
+			<div class="outro__links">
+				<a class="chip-link stitch" href="project-cybershen-showcase.html">Back to internship projects</a>
+				<a class="chip-link stitch" href="index.html#work">Back to the café</a>
+			</div>
+		</div>
+	</footer>
+</body>
+</html>

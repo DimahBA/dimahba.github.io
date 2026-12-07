@@ -25,6 +25,10 @@
 */
 
 export const projects = {
+	cybershen: {
+		title: "Cybershen — Making security understandable",
+		page: "project-cybershen-showcase.html",
+	},
 	/* This one is not a paper sheet. It is the full-bleed narrative in
 	   project-ar-pathfinding.html — its own markup, its own stylesheet, and
 	   its own screens — so there is no `body` here to render.

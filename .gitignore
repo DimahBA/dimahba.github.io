@@ -1,5 +1,46 @@
 .DS_Store
 
+# Raw screen recordings, kept on disk and out of the site
+OpenScreen-backup/
+
+# The internship report is confidential: it stays on disk, never in the repo
+INTERNSHIP_FINAL_REPORT_M2.pdf
+
+# Earlier cuts for the Cybershen showcase, kept locally and not published
+static/projects/cybershen/showcase/palette/jump.mp4
+static/projects/cybershen/showcase/palette/jump-poster.webp
+static/projects/cybershen/showcase/palette/actions.mp4
+static/projects/cybershen/showcase/palette/actions-poster.webp
+static/projects/cybershen/showcase/palette/modules.webp
+static/projects/cybershen/showcase/graph/depth-grow.mp4
+static/projects/cybershen/showcase/graph/depth-grow-poster.webp
+static/projects/cybershen/showcase/graph/spof.mp4
+static/projects/cybershen/showcase/graph/spof-poster.webp
+static/projects/cybershen/showcase/graph/filters-show.webp
+static/projects/cybershen/showcase/graph/filters-isolate.webp
+static/projects/cybershen/showcase/graph/zones.webp
+static/projects/cybershen/showcase/graph/edges-criticality.webp
+static/projects/cybershen/showcase/graph/depth.webp
+static/projects/cybershen/showcase/graph/selection-force.webp
+static/projects/cybershen/showcase/graph/selection-hierarchy.webp
+static/projects/cybershen/showcase/bi/dash-bars.webp
+static/projects/cybershen/showcase/bi/dash-heatmap.webp
+static/projects/cybershen/showcase/bi/dash-kpis.webp
+static/projects/cybershen/showcase/bi/dash-line.webp
+static/projects/cybershen/showcase/bi/dash-pie.webp
+static/projects/cybershen/showcase/bi/dash-sankey-status.webp
+static/projects/cybershen/showcase/bi/dash-sankey-type.webp
+static/projects/cybershen/showcase/bi/dash-treemap.webp
+static/projects/cybershen/showcase/vciso/issue-to-todo.mp4
+static/projects/cybershen/showcase/vciso/issue-to-todo-poster.webp
+static/projects/cybershen/showcase/vciso/progress-to-done.mp4
+static/projects/cybershen/showcase/vciso/progress-to-done-poster.webp
+static/projects/cybershen/showcase/vciso/quarters.mp4
+static/projects/cybershen/showcase/vciso/quarters-poster.webp
+static/projects/cybershen/showcase/vciso/card-menu.webp
+static/projects/cybershen/showcase/vciso/edit-modal.webp
+static/projects/cybershen/showcase/vciso/gantt.webp
+
 # design-sync (see .design-sync/ for the committed sync inputs)
 .ds-sync/
 .ds-pkg/

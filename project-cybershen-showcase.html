@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-case="cybershen-showcase">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Cybershen, up close — Dimah</title>
+	<meta name="description" content="Screens and short clips from my internship at Cybershen: the dependency graph, BI reporting, the command palette and the vCISO board." />
+	<meta name="theme-color" content="#fffbdd" />
+	<link rel="canonical" href="https://dimahba.github.io/project-cybershen-showcase.html" />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="Buttercup Café" />
+	<meta property="og:title" content="Cybershen, up close" />
+	<meta property="og:description" content="Screens and short clips from four interfaces I worked on during my internship at Cybershen." />
+	<meta property="og:url" content="https://dimahba.github.io/project-cybershen-showcase.html" />
+	<link rel="icon" href="static/PixelArt/myChibi-cropped.png" type="image/png" />
+	<link rel="apple-touch-icon" href="static/PixelArt/myChibi-cropped.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" />
+	<link rel="stylesheet" href="css/base.css" />
+	<link rel="stylesheet" href="css/components.css" />
+	<link rel="stylesheet" href="css/lightbox.css" />
+	<link rel="stylesheet" href="css/case-scroll.css" />
+	<script>document.documentElement.classList.add("js");</script>
+	<script type="module" src="js/case-scroll.js"></script>
+</head>
+
+<body>
+	<a class="skip-link" href="#graph">Skip to content</a>
+	<div class="progress t-blue" data-progress aria-hidden="true"></div>
+
+	<main data-scroller>
+		<section class="screen screen--hero screen--cream" id="top" data-screen aria-labelledby="page-title">
+			<div class="back-row">
+				<a class="back" href="index.html#work">
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					Back to the café
+				</a>
+			</div>
+			<div class="screen__inner hero show-hero">
+				<div class="hero__lede" data-reveal>
+					<h1 class="hero__title" id="page-title">Cybershen, up close</h1>
+					<ul class="show-index" aria-label="On this page">
+						<li><a class="chip-link stitch t-blue" href="#graph">Dependency graph</a></li>
+						<li><a class="chip-link stitch t-moss" href="#bi">BI reporting</a></li>
+						<li><a class="chip-link stitch t-butter" href="#palette">Command palette</a></li>
+						<li><a class="chip-link stitch t-peach" href="#vciso">vCISO board</a></li>
+					</ul>
+				</div>
+				<dl class="credits" data-reveal style="--in-delay: 120ms">
+					<div class="credits__row"><dt class="eyebrow">Role</dt><dd>R&amp;D UI/UX Engineer</dd></div>
+					<div class="credits__row"><dt class="eyebrow">Context</dt><dd>Cybershen · M2 internship · 2026</dd></div>
+				</dl>
+			</div>
+		</section>
+
+		<section class="screen screen--tint show t-blue" id="graph" data-screen aria-labelledby="graph-title">
+			<div class="screen__inner">
+				<header class="screen__head">
+					<p class="eyebrow">Data visualization</p>
+					<h2 class="screen__title--lg" id="graph-title">Dependency graph</h2>
+				</header>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<img src="static/projects/cybershen/showcase/graph/overview.webp" width="1718" height="907" alt="The dependency graph in full screen: the settings panel on the left and a few hundred coloured nodes on the canvas." loading="lazy" decoding="async" />
+						<figcaption>The graph, full screen</figcaption>
+					</figure>
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/hover.mp4" poster="static/projects/cybershen/showcase/graph/hover-poster.webp" width="1100" height="674" muted playsinline preload="none" controls></video></div>
+						<figcaption>Hover: an asset and its direct links</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Node filters</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__row">
+							<img src="static/projects/cybershen/showcase/graph/filters-show-panel.webp" width="312" height="237" alt="Node filters in Show mode, with Human and Physical unticked." loading="lazy" decoding="async" />
+							<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/show.mp4" poster="static/projects/cybershen/showcase/graph/show-poster.webp" width="1200" height="600" muted playsinline preload="none" controls></video></div>
+						</div>
+						<figcaption>Show · toggling asset domains</figcaption>
+					</figure>
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__row">
+							<img src="static/projects/cybershen/showcase/graph/filters-isolate-panel.webp" width="310" height="232" alt="Node filters in Isolate mode, with only IT ticked." loading="lazy" decoding="async" />
+							<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/isolate.mp4" poster="static/projects/cybershen/showcase/graph/isolate-poster.webp" width="1200" height="600" muted playsinline preload="none" controls></video></div>
+						</div>
+						<figcaption>Isolate · switching modes</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Site zones</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__row">
+							<div class="shot__stack">
+								<figure class="shot__part"><img src="static/projects/cybershen/showcase/graph/zones-panel-off.webp" width="312" height="273" alt="The site zones panel with every zone unselected." loading="lazy" decoding="async" /><figcaption>No zone selected</figcaption></figure>
+								<figure class="shot__part"><img src="static/projects/cybershen/showcase/graph/zones-panel-on.webp" width="313" height="272" alt="The site zones panel with every zone selected, each in its own colour." loading="lazy" decoding="async" /><figcaption>Every zone selected</figcaption></figure>
+							</div>
+							<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/zones-drawn.mp4" poster="static/projects/cybershen/showcase/graph/zones-drawn-poster.webp" width="1200" height="600" muted playsinline preload="none" controls></video></div>
+						</div>
+						<figcaption>Adding zones, then all of them</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Visual settings</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__row">
+							<img src="static/projects/cybershen/showcase/graph/visual-settings.webp" width="309" height="325" alt="Visual settings with Critique ticked under edge colour by criticality." loading="lazy" decoding="async" />
+							<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/edges.mp4" poster="static/projects/cybershen/showcase/graph/edges-poster.webp" width="1200" height="600" muted playsinline preload="none" controls></video></div>
+						</div>
+						<figcaption>Colouring edges one tier at a time</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Selection</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/select.mp4" poster="static/projects/cybershen/showcase/graph/select-poster.webp" width="1200" height="732" muted playsinline preload="none" controls></video></div>
+						<figcaption>Click an asset: its chain, then the depth</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Several roots, merged or separated</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/merged.mp4" poster="static/projects/cybershen/showcase/graph/merged-poster.webp" width="1200" height="732" muted playsinline preload="none" controls></video></div>
+						<figcaption>Three roots · separated, merged, separated</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Hierarchy layout</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/hierarchy.mp4" poster="static/projects/cybershen/showcase/graph/hierarchy-poster.webp" width="1200" height="634" muted playsinline preload="none" controls></video></div>
+						<figcaption>A selection laid out level by level, then the depth lowered</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Business process layout</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/process.mp4" poster="static/projects/cybershen/showcase/graph/process-poster.webp" width="1200" height="634" muted playsinline preload="none" controls></video></div>
+						<figcaption>Every process and what it relies on · merged, then separated</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Coherence analysis</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__row">
+							<img src="static/projects/cybershen/showcase/graph/analysis-coherence.webp" width="354" height="860" alt="The coherence analysis panel: 43 warnings, each a dependency whose provider is less critical than the asset relying on it, with the tier it should have." loading="lazy" decoding="async" />
+							<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/coherence.mp4" poster="static/projects/cybershen/showcase/graph/coherence-poster.webp" width="1200" height="834" muted playsinline preload="none" controls></video></div>
+						</div>
+						<figcaption>Picking an issue zooms to the two assets</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Vulnerability analysis</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__row">
+							<img src="static/projects/cybershen/showcase/graph/analysis-hosts.webp" width="354" height="860" alt="The vulnerability analysis panel on its Hosts tab: a firewall with a critical vulnerability, the button to open it in the graph, and the assets it puts at risk by depth." loading="lazy" decoding="async" />
+							<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/vulnerability.mp4" poster="static/projects/cybershen/showcase/graph/vulnerability-poster.webp" width="1200" height="834" muted playsinline preload="none" controls></video></div>
+						</div>
+						<figcaption>The risk spreading from the vulnerable host</figcaption>
+					</figure>
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__row">
+							<img src="static/projects/cybershen/showcase/graph/analysis-vulnerabilities.webp" width="354" height="860" alt="The Vulnerabilities tab: each asset that inherits the risk from its provider." loading="lazy" decoding="async" />
+							<div class="clip" data-clip><video src="static/projects/cybershen/showcase/graph/vulnerability-open.mp4" poster="static/projects/cybershen/showcase/graph/vulnerability-open-poster.webp" width="1200" height="834" muted playsinline preload="none" controls></video></div>
+						</div>
+						<figcaption>Open in graph · the host and everything at risk</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Adding a dependency</h3>
+				<figure class="plate paper stitch shot shot--wide">
+					<ol class="show-steps">
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/graph/add-dependency-1.webp" width="356" height="374" alt="The add dependency panel with the entity type menu open." loading="lazy" decoding="async" /><figcaption>Entity type</figcaption></figure></li>
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/graph/add-dependency-2.webp" width="349" height="386" alt="The source search open on a list of assets." loading="lazy" decoding="async" /><figcaption>Searching the source</figcaption></figure></li>
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/graph/add-dependency-3.webp" width="353" height="418" alt="The source filled in and the functional category ticked." loading="lazy" decoding="async" /><figcaption>Source set</figcaption></figure></li>
+					</ol>
+					<img src="static/projects/cybershen/showcase/graph/add-dependency.webp" width="1404" height="871" alt="Two assets highlighted on the zoomed graph beside the filled-in panel." loading="lazy" decoding="async" />
+					<figcaption>Both ends highlighted on the graph</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="screen screen--tint show t-moss" id="bi" data-screen aria-labelledby="bi-title">
+			<div class="screen__inner">
+				<header class="screen__head">
+					<p class="eyebrow">Data exploration</p>
+					<h2 class="screen__title--lg" id="bi-title">BI reporting</h2>
+				</header>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<img src="static/projects/cybershen/showcase/bi/explorer.webp" width="2000" height="1117" alt="The explorer: data sources on the left, the query builder in the middle and the chart types on the right." loading="lazy" decoding="async" />
+						<figcaption>The explorer</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Progressive disclosure</h3>
+				<figure class="plate paper stitch shot shot--wide">
+					<ol class="show-steps">
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/bi/panel-1-no-measure.webp" width="600" height="1232" alt="Every chart type greyed out, each asking for a measure first." loading="lazy" decoding="async" /><figcaption>No measure</figcaption></figure></li>
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/bi/panel-2-measure.webp" width="600" height="1239" alt="KPI, gauge and table offered; the rest wait for a dimension." loading="lazy" decoding="async" /><figcaption>One measure</figcaption></figure></li>
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/bi/panel-3-one-dim.webp" width="600" height="1282" alt="Bar suggested first, with line, area, pie and more now available." loading="lazy" decoding="async" /><figcaption>Plus one dimension</figcaption></figure></li>
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/bi/panel-4-three-dims.webp" width="600" height="1236" alt="Treemap, sunburst, sankey and table offered; line, area and bar want two dimensions." loading="lazy" decoding="async" /><figcaption>Three dimensions</figcaption></figure></li>
+						<li><figure class="shot__part"><img src="static/projects/cybershen/showcase/bi/panel-5-bar-chosen.webp" width="599" height="1133" alt="The bar chart chosen, with its options opened above the suggestions." loading="lazy" decoding="async" /><figcaption>Bar chosen</figcaption></figure></li>
+					</ol>
+				</figure>
+				<div class="shots shots--aside">
+					<figure class="plate paper stitch shot">
+						<div class="shot__stack">
+							<img src="static/projects/cybershen/showcase/bi/query-1.webp" width="1460" height="337" alt="The query builder with a dimension and no measure; Run Query is disabled." loading="lazy" decoding="async" />
+							<img src="static/projects/cybershen/showcase/bi/query-2.webp" width="1460" height="337" alt="One measure, asset count, and the DSL line it writes." loading="lazy" decoding="async" />
+							<img src="static/projects/cybershen/showcase/bi/query-3.webp" width="1460" height="337" alt="Asset count by organization." loading="lazy" decoding="async" />
+							<img src="static/projects/cybershen/showcase/bi/query-4.webp" width="1457" height="497" alt="Asset count by domain, asset category and criticality." loading="lazy" decoding="async" />
+						</div>
+						<figcaption>The query and its DSL, step by step</figcaption>
+					</figure>
+					<figure class="plate paper stitch shot">
+						<img src="static/projects/cybershen/showcase/bi/sources.webp" width="488" height="1293" alt="The data sources panel listing measures and dimensions." loading="lazy" decoding="async" />
+						<figcaption>Measures and dimensions</figcaption>
+					</figure>
+				</div>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="shot__stack">
+							<img src="static/projects/cybershen/showcase/bi/query-final.webp" width="1457" height="418" alt="A finished query: SPOF rate by organization and domain, marked valid." loading="lazy" decoding="async" />
+							<img src="static/projects/cybershen/showcase/bi/result.webp" width="1457" height="823" alt="The result drawn as a bar chart." loading="lazy" decoding="async" />
+						</div>
+						<figcaption>Query and result</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Dashboard</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--fit" style="--fit: 64rem">
+						<img src="static/projects/cybershen/showcase/bi/dashboard.webp" width="2000" height="3662" alt="The whole dashboard: KPI tiles, a pie by domain, a line by criticality and status, two sankeys, a treemap of total value, stacked bars by department and a heatmap of value by criticality and status." loading="lazy" decoding="async" />
+						<figcaption>The whole dashboard</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen screen--tint show t-butter" id="palette" data-screen aria-labelledby="palette-title">
+			<div class="screen__inner">
+				<header class="screen__head">
+					<p class="eyebrow">Interaction design</p>
+					<h2 class="screen__title--lg" id="palette-title">Command palette</h2>
+				</header>
+				<h3 class="show__title">Empty state</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<img src="static/projects/cybershen/showcase/palette/shortcuts.webp" width="1640" height="1014" alt="The empty palette: favourites and recent items on the left, the current module’s commands and pages on the right, and the keyboard keys along the bottom." loading="lazy" decoding="async" />
+						<figcaption>Favourites and recents · this module’s commands and pages</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Search state</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<img src="static/projects/cybershen/showcase/palette/search.webp" width="1640" height="1422" alt="Results for “se”: a tab per module with its count, then each module’s resources, commands and pages in that order. The focused resource shows its open, edit and favourite buttons." loading="lazy" decoding="async" />
+						<figcaption>Tabs per module · resources, then commands, then pages</figcaption>
+					</figure>
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/palette/search.mp4" poster="static/projects/cybershen/showcase/palette/search-poster.webp" width="1400" height="890" muted playsinline preload="none" controls></video></div>
+						<figcaption>Typing · then a result’s actions</figcaption>
+					</figure>
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/palette/tabs.mp4" poster="static/projects/cybershen/showcase/palette/tabs-poster.webp" width="1400" height="890" muted playsinline preload="none" controls></video></div>
+						<figcaption>Tab through modules</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen screen--tint show t-peach" id="vciso" data-screen aria-labelledby="vciso-title">
+			<div class="screen__inner">
+				<header class="screen__head">
+					<p class="eyebrow">Security planning</p>
+					<h2 class="screen__title--lg" id="vciso-title">vCISO board</h2>
+				</header>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<img src="static/projects/cybershen/showcase/vciso/board.webp" width="2000" height="1164" alt="The Cybershen Board page: its title, the board's actions, a search field, and the Issues, To do, In progress and Done columns of initiative cards." loading="lazy" decoding="async" />
+						<figcaption>The board</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">A card</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--fit" style="--fit: 24rem">
+						<img src="static/projects/cybershen/showcase/vciso/card.webp" width="604" height="470" alt="An initiative card with everything filled in: title, status, priority, module, description, dates and days left, effort, cost and the people assigned." loading="lazy" decoding="async" />
+						<figcaption>Status, priority, module, dates, effort, cost, people</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Drag and drop</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--fit" style="--fit: 52rem">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/vciso/todo-to-progress.mp4" poster="static/projects/cybershen/showcase/vciso/todo-to-progress-poster.webp" width="1100" height="916" muted playsinline preload="none" controls></video></div>
+						<figcaption>To do → In progress</figcaption>
+					</figure>
+				</div>
+				<h3 class="show__title">Gantt view</h3>
+				<div class="shots">
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/vciso/gantt-hover.mp4" poster="static/projects/cybershen/showcase/vciso/gantt-hover-poster.webp" width="1400" height="836" muted playsinline preload="none" controls></video></div>
+						<figcaption>Hovering a bar shows the initiative</figcaption>
+					</figure>
+					<figure class="plate paper stitch shot shot--wide">
+						<div class="clip" data-clip><video src="static/projects/cybershen/showcase/vciso/gantt-undated.mp4" poster="static/projects/cybershen/showcase/vciso/gantt-undated-poster.webp" width="1400" height="836" muted playsinline preload="none" controls></video></div>
+						<figcaption>An undated initiative gets its dates and joins the chart</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="outro graph-outro t-blue">
+		<div class="screen__inner">
+			<div class="outro__links">
+				<a class="chip-link stitch" href="project-dependency-graph.html">Read the dependency graph case study</a>
+				<a class="chip-link stitch" href="index.html#work">Back to the café</a>
+			</div>
+		</div>
+	</footer>
+</body>
+</html>

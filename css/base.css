@@ -126,6 +126,11 @@
 
 /* Card colour themes. Setting one class swaps fill, chip and accent together,
    which is what makes the case-study pages fall out of the same primitive. */
+.t-blue {
+	--card-bg: #d9e9ef;
+	--chip-bg: #b6d0dc;
+	--accent: #779aa9;
+}
 .t-moss {
 	--card-bg: var(--moss);
 	--chip-bg: var(--moss-deep);

@@ -2970,9 +2970,10 @@ body {
 
 /* The screenshots are 1920 across and full of small type, so on a window
    wide enough to spare it the lightbox gives them more of the screen than it
-   gives a photograph. The phone sizes in lightbox.css are left alone. */
+   gives a photograph. The phone sizes in lightbox.css are left alone. The
+   Cybershen showcase is screenshots of the same kind, so it borrows the size. */
 @media (min-width: 60.0625rem) {
-	[data-case="serval"] .lightbox {
+	:is([data-case="serval"], [data-case="cybershen-showcase"]) .lightbox {
 		--img-max-w: min(76rem, calc(100vw - 35rem));
 		--img-max-h: min(48rem, calc(100svh - 11rem));
 	}
@@ -3005,5 +3006,564 @@ body {
 
 	.sv-reel {
 		height: auto;
+	}
+}
+
+/* Dependency graph. The blue belongs to the internship card, while cream
+   and slate keep the same reading rhythm as the other full-bleed studies. */
+[data-case="dependency-graph"] {
+	--graph-line: color-mix(in srgb, var(--ink-soft) 75%, var(--paper));
+}
+
+.screen--graph-blue,
+.screen--tint,
+.graph-outro {
+	background: var(--card-bg);
+}
+
+.graph-hero .hero__lede {
+	gap: var(--sp-5);
+}
+
+.screen--graph-blue.screen--hero {
+	grid-template-rows: 1fr auto;
+	gap: var(--sp-8);
+	padding-block-end: clamp(1.5rem, 4vh, 3rem);
+}
+
+.graph-hero {
+	align-self: center;
+}
+
+.graph-hero .hero__title {
+	font-size: min(clamp(2.6rem, 1.2rem + 4vw, 4.1rem), 1.5rem + 5.5vh);
+}
+
+[data-case="dependency-graph"] :is(.screen--graph-blue, .screen--cream) .eyebrow {
+	color: var(--ink-soft);
+}
+
+[data-case="dependency-graph"] .screen--dark .eyebrow {
+	color: color-mix(in srgb, var(--cream) 80%, transparent);
+}
+
+[data-case="dependency-graph"] .readon {
+	position: static;
+	justify-self: center;
+	translate: none;
+	color: var(--ink-soft);
+}
+
+[data-case="dependency-graph"] .readon:hover {
+	color: var(--ink);
+}
+
+[data-case="dependency-graph"] .readon svg {
+	animation: none;
+}
+
+[data-case="dependency-graph"] .rail {
+	max-inline-size: calc((100vw - var(--wrap)) / 2 - clamp(1rem, 2.4vw, 2.75rem) - var(--sp-3));
+	padding: var(--sp-3);
+	border: 1px solid color-mix(in srgb, var(--tan-deep) 45%, transparent);
+	border-radius: var(--r-md);
+	background: var(--paper);
+}
+
+[data-case="dependency-graph"] .rail__link:not([aria-current="true"]):not(:hover) {
+	color: var(--ink-soft);
+}
+
+.graph-note {
+	color: var(--ink);
+}
+
+.graph-note h3,
+.graph-plate h3 {
+	font-size: var(--fs-500);
+}
+
+.graph-example {
+	width: min(100%, 27rem);
+	justify-self: center;
+	justify-items: center;
+	text-align: center;
+}
+
+.graph-example__chain {
+	display: grid;
+	justify-items: center;
+	gap: var(--sp-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.graph-example__chain li,
+.graph-node {
+	background: var(--paper-warm);
+	border: 1px solid color-mix(in srgb, var(--tan-deep) 55%, var(--paper));
+	border-radius: var(--r-sm);
+	font-family: var(--ff-display);
+	font-weight: 600;
+	line-height: var(--lh-snug);
+	text-align: center;
+}
+
+.graph-example__chain li {
+	position: relative;
+	padding: var(--sp-2) var(--sp-4);
+	font-size: var(--fs-300);
+}
+
+.graph-example__chain li + li::before {
+	position: absolute;
+	inset: auto 0 calc(100% + var(--sp-1));
+	content: "↓" / "";
+	color: var(--ink-soft);
+}
+
+.graph-example p {
+	color: var(--ink-soft);
+	font-size: var(--fs-300);
+}
+
+.bia-impact li {
+	width: 100%;
+}
+
+.bia-impact small,
+.asset-record dt,
+.dependency-fields dt {
+	display: block;
+	color: var(--ink-soft);
+	font-family: var(--ff-display);
+	font-size: var(--fs-200);
+	font-weight: 500;
+}
+
+.bia-impact small {
+	margin-block-end: var(--sp-1);
+}
+
+.asset-inventory {
+	display: grid;
+	grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+	align-items: stretch;
+	gap: var(--sp-6);
+}
+
+.asset-picker {
+	display: grid;
+	min-width: 0;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	gap: var(--sp-2);
+}
+
+.asset-picker legend {
+	font-family: var(--ff-display);
+	font-weight: 700;
+	margin-block-end: var(--sp-3);
+}
+
+.asset-choice {
+	display: grid;
+	grid-template-columns: auto var(--sp-6) 1fr;
+	align-items: center;
+	gap: var(--sp-3);
+	padding: var(--sp-2) var(--sp-3);
+	border: 1px solid var(--accent);
+	border-radius: var(--r-md);
+	cursor: pointer;
+}
+
+.asset-choice:has(:checked) {
+	background: var(--paper);
+	border-color: var(--ink);
+}
+
+.asset-choice:has(:focus-visible) {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+.asset-choice input { accent-color: var(--ink); }
+.asset-choice strong, .asset-choice small { display: block; }
+.asset-choice small { color: var(--ink-soft); }
+.asset-mark { display: block; width: var(--sp-5); height: var(--sp-5); background: var(--ink-soft); justify-self: center; }
+.asset-mark--process { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.asset-mark--it { border-radius: 50%; }
+.asset-mark--hr { clip-path: polygon(50% 0, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%); }
+.asset-mark--physical { border-radius: var(--r-sm); }
+
+.asset-record {
+	--card-bg: var(--paper);
+	--stitch-color: var(--chip-bg);
+	display: grid;
+	align-content: center;
+	gap: var(--sp-3);
+	padding: var(--sp-8);
+	border-radius: var(--r-card);
+}
+
+.asset-inventory:has(input:checked) .asset-record { display: none; }
+.asset-inventory:has([value="process"]:checked) [data-domain="process"],
+.asset-inventory:has([value="it"]:checked) [data-domain="it"],
+.asset-inventory:has([value="hr"]:checked) [data-domain="hr"],
+.asset-inventory:has([value="physical"]:checked) [data-domain="physical"] { display: grid; }
+
+.asset-record dl, .dependency-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--sp-3) var(--sp-4);
+}
+
+.asset-record dl > div, .dependency-fields > div {
+	padding-block-start: var(--sp-2);
+	border-block-start: 1px dashed var(--graph-line);
+}
+
+.dependency-fields {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	width: 100%;
+}
+
+@media (max-width: 43rem) {
+	[data-case="dependency-graph"] .split--intro,
+	.asset-inventory { grid-template-columns: minmax(0, 1fr); }
+	.asset-record { padding: var(--sp-5); }
+}
+
+.graph-comparison {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+	gap: var(--sp-4);
+}
+
+.graph-plate {
+	grid-template-rows: auto 1fr auto;
+	gap: var(--sp-4);
+	min-width: 0;
+	margin: 0;
+	padding: var(--sp-6) clamp(var(--sp-4), 3vw, var(--sp-8));
+}
+
+.graph-plate__split,
+.graph-plate__map {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.graph-plate__split {
+	gap: clamp(var(--sp-4), 3vw, var(--sp-8));
+	position: relative;
+}
+
+.graph-plate__split::after {
+	content: "";
+	position: absolute;
+	inset: 0 50% 0 auto;
+	border-inline-start: 1px dashed color-mix(in srgb, var(--tan-deep) 55%, transparent);
+}
+
+.graph-plate__map {
+	position: relative;
+	align-items: center;
+	gap: var(--sp-8) var(--sp-2);
+	padding-block: var(--sp-2);
+	color: var(--graph-line);
+}
+
+.graph-plate__map canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.graph-node {
+	position: relative;
+	justify-self: center;
+	max-inline-size: 100%;
+	padding: var(--sp-2) clamp(var(--sp-1), 1vw, var(--sp-3));
+	color: var(--ink);
+	font-size: var(--fs-100);
+}
+
+.graph-node--root {
+	background: var(--card-bg);
+	border-color: var(--chip-bg);
+}
+
+.graph-node--shared {
+	background: var(--moss);
+	border-color: var(--moss-deep);
+}
+
+.graph-plate__map--branch > .graph-node:not(.graph-node--shared) {
+	grid-column: 1 / -1;
+}
+
+.graph-outro {
+	--stitch-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+@media (max-width: 61.999rem) {
+	.graph-hero .hero__art {
+		width: min(100%, 12rem);
+	}
+}
+
+@media (max-width: 30rem) {
+	.graph-hero .hero__title {
+		font-size: clamp(2.4rem, 10.25vw, 2.6rem);
+	}
+
+	.graph-hero .credits {
+		gap: var(--sp-3) var(--sp-4);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 23rem) {
+	.graph-plate {
+		padding-inline: var(--sp-3);
+	}
+
+	.graph-plate__split {
+		gap: var(--sp-3);
+	}
+
+	.graph-plate__map--branch {
+		column-gap: var(--sp-1);
+	}
+
+	.graph-plate__map--branch .graph-node--shared {
+		padding-inline: calc(var(--sp-1) / 2);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   23. Cybershen, up close
+   The internship's interfaces shown rather than argued: a title under each
+   picture and nothing else. One screen per product, each on the colour of
+   its tile on the internship page, and every screenshot mounted on plain
+   paper, so a white interface never sits straight on a tint.
+   -------------------------------------------------------------------------- */
+
+/* No drawing and no deck, so the hero is as tall as what is in it rather than
+   a whole window of cream above the first picture. */
+[data-case="cybershen-showcase"] .screen--hero {
+	min-height: 0;
+	padding-block: clamp(5.5rem, 14vh, 8rem) clamp(3rem, 8vh, 5rem);
+}
+
+.show-hero {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.show-index {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Each chip wears the colour of the screen it jumps to. */
+.show-index .chip-link {
+	background: var(--card-bg);
+}
+
+/* Wider than the writing column. Nothing here is read line by line, so the
+   68rem measure buys nothing, and every extra rem goes to the interface in
+   the picture. There is no section rail on this page for the same reason:
+   the margin it would sit in is better spent on the screenshots. */
+.show {
+	--wrap: 88rem;
+}
+
+/* Titles sit close to their pictures. The screen's own gap is sized for a
+   heading and one figure, and here a heading owns a whole run of them. */
+.show .screen__inner {
+	gap: var(--sp-5);
+}
+
+.screen--tint .eyebrow {
+	color: var(--ink-soft);
+}
+
+.show__title {
+	margin-block-start: var(--sp-8);
+	font-size: var(--fs-600);
+}
+
+.shots {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+	gap: var(--sp-5);
+	align-items: start;
+}
+
+/* Paper whatever the screen behind it. A container, so a figure can lay its
+   own pictures out by the room it was given rather than by the window. */
+.shot {
+	--card-bg: var(--paper);
+	container-type: inline-size;
+	min-width: 0;
+	margin: 0;
+}
+
+.shot--wide {
+	grid-column: 1 / -1;
+}
+
+/* A picture that would be too tall at full width: a near-square recording,
+   a single card, the whole dashboard. Centred, and as wide as --fit allows. */
+.shot--fit {
+	grid-column: 1 / -1;
+	justify-self: center;
+	width: 100%;
+	max-width: var(--fit, 52rem);
+}
+
+/* A screenshot is mostly white, and white on paper has no edge. A hairline
+   in the thread's tan gives it one, without a shadow or a dark outline. */
+.shot :is(img, video) {
+	width: 100%;
+	border-radius: var(--r-sm);
+	outline: 1px solid color-mix(in srgb, var(--tan-deep) 35%, transparent);
+}
+
+.shot__part {
+	display: grid;
+	gap: var(--sp-2);
+	min-width: 0;
+	margin: 0;
+}
+
+.shot__stack {
+	display: grid;
+	gap: var(--sp-4);
+	align-content: start;
+}
+
+/* A panel beside the canvas it changes. The panel keeps the width it had on
+   screen — those crops were taken at 1:1, and stretched across half a sheet
+   they blur — and the canvas takes the rest. In a narrow figure the two
+   stack, the panel still at its own width. */
+.shot__row {
+	display: grid;
+	gap: var(--sp-5);
+	align-items: center;
+}
+
+.shot__row > :first-child {
+	max-width: 19.5rem;
+}
+
+@container (min-width: 40rem) {
+	.shot__row {
+		grid-template-columns: minmax(0, 19.5rem) minmax(0, 1fr);
+	}
+}
+
+/* Side panels shown side by side, each at about the width it had on screen.
+   Not a sequence, so no numbers: three views of the same feature. */
+.shot__panels {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 20rem));
+	justify-content: center;
+	gap: var(--sp-5);
+	align-items: start;
+}
+
+/* A sequence read left to right. Five panels fit across the sheet on a
+   laptop; anything narrower scrolls the row sideways instead of stacking it,
+   because the point is to compare each step with the one before. */
+.show-steps {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(11rem, 1fr);
+	gap: var(--sp-4);
+	margin: 0;
+	padding: 0 0 var(--sp-2);
+	list-style: none;
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	counter-reset: step;
+}
+
+.show-steps > li {
+	min-width: 0;
+	counter-increment: step;
+	scroll-snap-align: start;
+}
+
+/* The panels are different heights — that is what they are showing — so the
+   titles sit on one line under the tallest, not wherever each panel ends. */
+.show-steps .shot__part {
+	height: 100%;
+	grid-template-rows: 1fr auto;
+	align-items: start;
+}
+
+/* The list already numbers itself for a screen reader; this is the number
+   for the eye. */
+.show-steps figcaption::before {
+	content: counter(step) " · ";
+	content: counter(step) " · " / "";
+	color: var(--ink-faint);
+}
+
+@media (min-width: 56rem) {
+	.shots--aside {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	}
+}
+
+/* A clip and its one control. No scrubber and no volume: these are a few
+   silent seconds each, and the button only has to say whether it is moving. */
+.clip {
+	position: relative;
+}
+
+.clip__toggle {
+	position: absolute;
+	inset: auto var(--sp-3) var(--sp-3) auto;
+	padding: var(--sp-1) var(--sp-3);
+	border: 1px solid color-mix(in srgb, var(--tan-deep) 55%, transparent);
+	border-radius: var(--r-pill);
+	background: var(--paper);
+	font-family: var(--ff-display);
+	font-size: var(--fs-100);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	transition: opacity var(--dur) var(--ease-out);
+}
+
+/* Out of the way while the clip plays; back once it stops, or as soon as the
+   reader reaches for it. */
+.clip[data-state="playing"] .clip__toggle {
+	opacity: 0.55;
+}
+
+.clip:hover .clip__toggle,
+.clip__toggle:focus-visible {
+	opacity: 1;
+}
+
+.clip__toggle:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+@media print {
+	.clip__toggle {
+		display: none;
 	}
 }

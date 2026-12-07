@@ -10,7 +10,9 @@
      · `aria-current` on the participant dot for the card the cohort strip is
        showing, and `disabled` on its chevrons at the two ends;
      · on a screen reel, `aria-current` on the pip for the screen in view,
-       and `data-autoplay` / `data-playing` on the reel itself.
+       and `data-autoplay` / `data-playing` on the reel itself;
+     · on a clip, `data-state` (playing, paused or ended) and the words on
+       its one button.
 
    Same division of labour as the rest of the site: CSS owns every pose, and
    the script owns only which state the page is in. The disclosure on the
@@ -21,7 +23,7 @@
    The file serves every page in this shape, so each part below looks for its
    own markup and does nothing when the page has none. */
 
-import { $, $$ } from "./lib/dom.js";
+import { $, $$, h } from "./lib/dom.js";
 import { prefersReducedMotion } from "./lib/motion.js";
 import { revealOnce } from "./modules/reveal.js";
 import { mountLightbox, makeZoomable } from "./modules/lightbox.js";
@@ -263,6 +265,71 @@ for (const reel of $$("[data-reel]")) {
 	});
 
 	show(0);
+	sync();
+}
+
+/* ---------------------------------------------------------------- clips */
+
+/* Short screen recordings. Without this file each is a plain <video> with the
+   browser's own controls, which is the whole fallback. With it, the controls
+   give way to one button and the clip plays by itself — once, from the start,
+   each time most of it comes into view, and never while it is off screen.
+
+   Once, not on a loop: a dozen recordings repeating down a page is motion in
+   the corner of the eye with nobody watching it. A clip that has finished
+   holds its last frame, which is usually the point of it. And the reader's
+   choice outranks the scroll: a clip they paused stays paused until they ask
+   for it again, and with reduced motion nothing starts on its own at all. */
+const CLIP_WORDS = { playing: "Pause", paused: "Play", ended: "Replay" };
+
+for (const clip of $$("[data-clip]")) {
+	const video = $("video", clip);
+	if (!video) continue;
+
+	const title = clip.closest("figure")?.querySelector(":scope > figcaption")?.textContent.trim() ?? "";
+	const toggle = h("button", { class: "clip__toggle", type: "button" });
+
+	let wanted = !prefersReducedMotion();
+	let inView = false;
+
+	video.controls = false;
+	clip.append(toggle);
+
+	function sync() {
+		const state = video.ended ? "ended" : video.paused ? "paused" : "playing";
+		clip.dataset.state = state;
+		toggle.textContent = CLIP_WORDS[state];
+		toggle.setAttribute("aria-label", title ? `${CLIP_WORDS[state]}: ${title}` : CLIP_WORDS[state]);
+	}
+
+	/* play() is refused rather than thrown when a browser blocks it, so the
+	   refusal is caught and the button simply goes on saying Play. */
+	function start(fromTop) {
+		if (fromTop || video.ended) video.currentTime = 0;
+		video.play().catch(sync);
+	}
+
+	function choose() {
+		wanted = video.paused || video.ended;
+		if (wanted) start(false);
+		else video.pause();
+	}
+
+	toggle.addEventListener("click", choose);
+	video.addEventListener("click", choose);
+
+	for (const type of ["play", "pause", "ended"]) video.addEventListener(type, sync);
+
+	new IntersectionObserver(
+		([entry]) => {
+			const entering = entry.isIntersecting && !inView;
+			inView = entry.isIntersecting;
+			if (entering && wanted) start(true);
+			else if (!inView && !video.paused) video.pause();
+		},
+		{ threshold: 0.6 },
+	).observe(clip);
+
 	sync();
 }
 
