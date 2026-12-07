@@ -1,12 +1,12 @@
 .DS_Store
 
-# Raw screen recordings, kept on disk and out of the site
+# Raw screen recordings, kept locally
 OpenScreen-backup/
 
-# The internship report is confidential: it stays on disk, never in the repo
+# Confidential internship report, kept locally
 INTERNSHIP_FINAL_REPORT_M2.pdf
 
-# Earlier cuts for the Cybershen showcase, kept locally and not published
+# Earlier cuts of the Cybershen showcase, kept locally
 static/projects/cybershen/showcase/palette/jump.mp4
 static/projects/cybershen/showcase/palette/jump-poster.webp
 static/projects/cybershen/showcase/palette/actions.mp4
@@ -40,11 +40,3 @@ static/projects/cybershen/showcase/vciso/quarters-poster.webp
 static/projects/cybershen/showcase/vciso/card-menu.webp
 static/projects/cybershen/showcase/vciso/edit-modal.webp
 static/projects/cybershen/showcase/vciso/gantt.webp
-
-# design-sync (see .design-sync/ for the committed sync inputs)
-.ds-sync/
-.ds-pkg/
-ds-bundle/
-.design-sync/.cache/
-.design-sync/learnings/
-.design-sync/node_modules

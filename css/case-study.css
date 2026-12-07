@@ -1,0 +1,410 @@
+/* Buttercup Café — case study page */
+
+/* 1. Theme */
+
+:root {
+    --sheet: 68rem;
+    --measure-col: 42rem;
+    --spill: clamp(0rem, (100vw - var(--sheet) - 6rem) / 2, 6rem);
+}
+
+[data-theme="moss"] {
+    --page-fill: var(--moss);
+    --accent: var(--moss-deep);
+    --chip-bg: var(--moss-deep);
+}
+[data-theme="peach"] {
+    --page-fill: var(--peach);
+    --accent: var(--peach-deep);
+    --chip-bg: var(--peach-deep);
+}
+[data-theme="butter"] {
+    --page-fill: var(--butter);
+    --accent: var(--butter-deep);
+    --chip-bg: var(--butter-deep);
+}
+
+body {
+    background: var(--page-fill, var(--tan));
+    padding-block: clamp(1.25rem, 4vw, 3.5rem);
+    padding-inline: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+/* 2. Back link */
+
+.back {
+    max-width: var(--sheet);
+    margin: 0 auto var(--sp-6);
+}
+
+.back-row {
+    max-width: var(--sheet);
+    margin-inline: auto;
+}
+
+/* 3. The sheet */
+
+.case {
+    --card-bg: var(--cream);
+    --stitch-color: var(--accent);
+
+    --stitch-inset: clamp(0.55rem, 2.2vw, 0.85rem);
+    --r-card: 14px;
+    max-width: var(--sheet);
+    margin-inline: auto;
+
+    --case-inset: calc(var(--stitch-inset) + var(--stitch-w) + var(--sp-4));
+    padding: max(var(--case-inset), clamp(1.75rem, 4vw, 3.25rem)) max(var(--case-inset), clamp(1rem, 3vw, 2.5rem));
+}
+
+.case__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    max-width: 46rem;
+    margin: 0 auto var(--sp-10);
+    text-align: center;
+}
+
+.case__title {
+    font-size: var(--fs-700);
+}
+
+.case__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--sp-4);
+}
+
+/* 4. Body grid */
+
+.case__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure-col)) minmax(0, 1fr);
+    column-gap: clamp(0.75rem, 2vw, 2rem);
+    align-items: start;
+}
+
+.case__body > * {
+    grid-column: 2;
+    grid-row: var(--row, auto);
+}
+
+.case__p {
+    margin-block-end: var(--sp-5);
+    font-size: var(--fs-400);
+    line-height: var(--lh);
+    color: var(--ink);
+}
+
+.case__h2 {
+    position: relative;
+    margin-block: var(--sp-16) var(--sp-6);
+    padding-block-end: var(--sp-3);
+    font-size: var(--fs-600);
+}
+
+.case__h2::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    width: 2.75rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.case__h2:first-child {
+    margin-block-start: 0;
+}
+
+/* list */
+
+.case__list {
+    margin-block: 0 var(--sp-6);
+    padding-inline-start: var(--sp-5);
+    list-style: none;
+    font-size: var(--fs-400);
+    line-height: var(--lh);
+    color: var(--ink);
+}
+
+.case__list li {
+    position: relative;
+    margin-block-end: var(--sp-3);
+}
+
+.case__list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -1rem;
+    inset-block-start: 0.62em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.case__figure {
+    display: grid;
+    justify-items: center;
+    margin-block: var(--sp-6) var(--sp-8);
+}
+
+.case__figure img {
+    width: min(100%, calc(var(--fig-h, 26rem) * var(--fig-ar, 1)));
+    aspect-ratio: var(--fig-ar, auto);
+}
+
+.case__figure figcaption {
+    margin-block-start: var(--sp-3);
+    font-size: var(--fs-200);
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+/* outbound link */
+
+.case__link {
+    margin-block: var(--sp-4) var(--sp-8);
+    font-family: var(--ff-display);
+    font-size: var(--fs-400);
+    font-weight: 600;
+}
+
+.case__link a {
+    color: color-mix(in oklab, var(--accent) 72%, #000);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: color var(--dur) var(--ease-out);
+}
+
+.case__link a:hover {
+    color: var(--ink);
+}
+
+/* video */
+
+.case__video {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+    margin: var(--sp-6) auto var(--sp-10);
+    padding: var(--sp-3);
+    background: var(--page-fill);
+    border: 3px solid var(--accent);
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-contact), var(--sh-ambient);
+}
+
+.case__video-frame {
+    position: relative;
+    aspect-ratio: var(--ar, 16 / 9);
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    background: var(--slate);
+}
+
+.case__video-frame > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.case__video-frame img {
+    object-fit: cover;
+}
+
+.case__play {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background var(--dur) var(--ease-out);
+}
+
+.case__play::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0);
+    transition: background var(--dur) var(--ease-out);
+}
+
+.case__play:hover::before {
+    background: rgb(0 0 0 / 0.25);
+}
+
+.case__play svg {
+    position: relative;
+    width: 4rem;
+    height: 4rem;
+    transition: scale var(--dur) var(--ease-spring);
+}
+
+.case__play:hover svg {
+    scale: 1.1;
+}
+
+/* 5. Gutter polaroids */
+
+.gutter {
+    display: grid;
+    align-content: start;
+    grid-row: var(--row-start, auto) / var(--row-end, auto);
+}
+
+.gutter[data-side="left"] {
+    grid-column: 1;
+    justify-items: end;
+    margin-inline-start: calc(var(--spill) * -1);
+}
+
+.gutter[data-side="right"] {
+    grid-column: 3;
+    justify-items: start;
+    margin-inline-end: calc(var(--spill) * -1);
+}
+
+.gutter > .polaroid {
+    width: 100%;
+    max-width: 20rem;
+
+    margin-block-end: var(--sp-8);
+}
+
+.polaroid {
+    padding: 0.55rem 0.55rem 0;
+    background: var(--paper);
+    border: 2px solid color-mix(in oklab, var(--accent) 62%, var(--paper));
+    border-radius: 5px;
+    box-shadow: var(--sh-contact), var(--sh-ambient);
+    rotate: var(--rot, 0deg);
+    transition:
+        rotate var(--dur) var(--ease-spring),
+        scale var(--dur) var(--ease-spring),
+        box-shadow var(--dur) var(--ease-out),
+        border-color var(--dur) var(--ease-out);
+}
+
+.polaroid:hover,
+.polaroid:focus-within {
+    position: relative;
+    z-index: 5;
+    rotate: 0deg;
+    scale: 1.04;
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+}
+
+.polaroid img {
+    width: 100%;
+    border: 1px solid color-mix(in oklab, var(--accent) 34%, var(--paper));
+    border-radius: 2px;
+}
+
+.polaroid figcaption {
+    padding: 0.6rem 0.25rem 0.75rem;
+    font-size: var(--fs-100);
+    line-height: 1.4;
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+@media (max-width: 78rem) {
+    .case__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case__body > *,
+    .gutter[data-side="left"],
+    .gutter[data-side="right"] {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .case__body > .case__p,
+    .case__body > .case__h2,
+    .case__body > .case__list,
+    .case__body > .case__link,
+    .case__body > .case__figure {
+        max-width: var(--measure-col);
+        margin-inline: auto;
+        width: 100%;
+    }
+
+    .gutter,
+    .gutter[data-side="left"],
+    .gutter[data-side="right"] {
+        justify-self: center;
+        justify-items: center;
+
+        margin-inline: 0;
+        margin-block: var(--sp-6) var(--sp-8);
+    }
+
+    .gutter > .polaroid {
+        width: min(20rem, 100%);
+        margin-block-end: 0;
+        rotate: 0deg;
+    }
+}
+
+/* 6. Zoom affordance */
+
+.case__figure .zoom:hover img {
+    scale: 1.02;
+}
+
+/* 7. Loading and not-found states */
+
+body[data-loading] .case__body::before {
+    content: "brewing…";
+    display: block;
+    grid-column: 2;
+    font-family: var(--ff-display);
+    color: var(--ink-faint);
+    text-align: center;
+}
+
+.notfound {
+    max-width: 34rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.notfound__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-2);
+    margin-block-start: var(--sp-6);
+}
+
+/* 8. Page footer */
+
+.case-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    max-width: var(--sheet);
+    margin: var(--sp-10) auto 0;
+    font-family: var(--ff-display);
+    font-size: var(--fs-200);
+    color: color-mix(in oklab, var(--ink) 62%, var(--page-fill));
+}
+
+.case-foot a {
+    font-weight: 600;
+    transition: color var(--dur) var(--ease-out);
+}
+
+.case-foot a:hover {
+    color: var(--ink);
+}

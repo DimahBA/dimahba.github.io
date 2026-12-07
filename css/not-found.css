@@ -1,0 +1,33 @@
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: var(--gutter);
+    background: var(--bg-desk);
+    text-align: center;
+}
+
+.lost {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-5);
+    max-width: 30rem;
+}
+
+.lost__code {
+    font-family: var(--ff-display);
+    font-size: var(--fs-200);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--ink) 50%, var(--sage));
+}
+
+.lost h1 {
+    font-size: var(--fs-700);
+}
+
+.lost p {
+    color: color-mix(in oklab, var(--ink) 78%, var(--sage));
+}
