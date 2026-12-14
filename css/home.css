@@ -492,7 +492,11 @@
 /* the table */
 
 .board-section.is-table {
+    /* Narrower than the page gutter, so the table gets most of the screen width. */
+    --table-gutter: clamp(0.75rem, 2vw, 1.5rem);
     padding-block: 0;
+    /* Its own top padding already clears the nav, so the "work" link lands it flush with the screen. */
+    scroll-margin-top: -5.5rem;
 }
 
 .board-section.is-table > .wrap {
@@ -500,17 +504,19 @@
     flex-direction: column;
     min-height: 100svh;
 
-    max-width: 100rem;
+    max-width: 120rem;
+    padding-inline: var(--table-gutter);
     /* The nav is fixed, so the top of the section sits underneath it. */
-    padding-block: calc(3.75rem + var(--sp-6)) var(--sp-8);
+    padding-block: calc(3.75rem + var(--sp-3)) var(--sp-4);
 }
 
 .board-section.is-table .section-head {
-    margin-block-end: var(--sp-6);
+    gap: var(--sp-1);
+    margin-block-end: var(--sp-3);
 }
 
 .board-section.is-table .board__foot {
-    margin-block-start: var(--sp-6);
+    margin-block-start: var(--sp-3);
 }
 
 .board.is-stage {
@@ -599,19 +605,19 @@
 
     .board.is-stage {
         width: auto;
-        margin-inline: calc(var(--gutter) * -1);
+        margin-inline: calc(var(--table-gutter) * -1);
     }
 
     .board-section.is-table > .wrap {
-        padding-block: calc(3.75rem + var(--sp-3)) var(--sp-5);
+        padding-block: calc(3.75rem + var(--sp-2)) var(--sp-3);
     }
 
     .board-section.is-table .section-head {
-        margin-block-end: var(--sp-4);
+        margin-block-end: var(--sp-2);
     }
 
     .board-section.is-table .board__foot {
-        margin-block-start: var(--sp-4);
+        margin-block-start: var(--sp-2);
     }
 }
 

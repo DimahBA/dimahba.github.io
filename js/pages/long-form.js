@@ -1,7 +1,9 @@
 import { query, queryAll } from "../utils/dom.js";
 import { onFirstVisible } from "../utils/visibility.js";
+import { initBoardScroller } from "../components/board-scroller.js";
 import { initCohortStrip } from "../components/cohort-strip.js";
 import { initLightbox, makeImagesZoomable } from "../components/lightbox.js";
+import { initQuoteWall } from "../components/quote-wall.js";
 import { initReadingProgress } from "../components/reading-progress.js";
 import { initScreenReel } from "../components/screen-reel.js";
 import { initVideoClip } from "../components/video-clip.js";
@@ -35,6 +37,16 @@ for ( const reel of queryAll("[data-reel]") )
 for ( const clip of queryAll("[data-clip]") )
 {
     initVideoClip(clip);
+}
+
+for ( const wall of queryAll("[data-quote-wall]") )
+{
+    initQuoteWall(wall);
+}
+
+for ( const board of queryAll("[data-board]") )
+{
+    initBoardScroller(board);
 }
 
 if ( scroller )

@@ -13,6 +13,7 @@ const SPACING_Y = 0.72;
 const SPACING_Y_PORTRAIT = 0.95;
 const MIN_SPACING_X = 0.55;
 const MIN_SPACING_Y = 0.58;
+const MAX_SPREAD_X = 1;            // on a wide table, slots may spread up to one card width apart
 const JITTER_X = 0.18;             // random offset from the slot, as a fraction of the card size
 const JITTER_Y = 0.2;
 const CARD_MAX_WIDTH = 424;
@@ -710,13 +711,13 @@ function solveGrid(stage, columns, rows, aspectRatio)
     const cardWidth = clamp(Math.min(widthToFitColumns, widthToFitRows), minWidth, CARD_MAX_WIDTH);
     const cardHeight = cardWidth / aspectRatio;
 
-    // Spread the cards over the free space, but never further apart than the nominal spacing
+    // Spread the cards across the free width, but never further apart than the nominal spacing vertically
     const footprintWidth = cardWidth * boxWidthRatio;
     const footprintHeight = cardWidth * boxHeightRatio;
     const maxSpacingY = stage.height > stage.width ? SPACING_Y_PORTRAIT : SPACING_Y;
 
     const spacingX = columns > 1
-        ? clamp((stage.width - footprintWidth) / (columns - 1), cardWidth * MIN_SPACING_X, cardWidth * SPACING_X)
+        ? clamp((stage.width - footprintWidth) / (columns - 1), cardWidth * MIN_SPACING_X, cardWidth * MAX_SPREAD_X)
         : 0;
 
     const spacingY = rows > 1

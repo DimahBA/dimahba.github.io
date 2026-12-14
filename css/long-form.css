@@ -3022,3 +3022,579 @@ body {
         display: none;
     }
 }
+
+/* 24. Why to-do apps lose our tasks */
+
+:root[data-case="todo-apps"] {
+    --accent: var(--butter-deep);
+    --chip-bg: var(--butter-deep);
+    --accent-ink: color-mix(in oklab, var(--butter-deep) 30%, var(--ink));
+
+    /* one sticky-note colour per app */
+    --note-reminders: var(--butter);
+    --note-todoist: var(--peach);
+    --note-ticktick: #d9e9ef;
+    --note-things: var(--moss);
+    --note-anydo: #f6d5da;
+    --note-structured: #e2dcf2;
+    --note-across: var(--paper);
+
+    --cork: color-mix(in srgb, var(--tan) 34%, var(--cream));
+
+    /* --ink-soft drops under 4.5:1 on the peach note, this one stays above it on every colour */
+    --note-ink-soft: color-mix(in oklab, var(--ink-soft) 55%, var(--ink));
+}
+
+.todo-note--reminders,
+.todo-hero__note--reminders,
+.todo-legend__swatch--reminders {
+    --note: var(--note-reminders);
+}
+
+.todo-note--todoist,
+.todo-hero__note--todoist,
+.todo-legend__swatch--todoist {
+    --note: var(--note-todoist);
+}
+
+.todo-note--ticktick,
+.todo-hero__note--ticktick,
+.todo-legend__swatch--ticktick {
+    --note: var(--note-ticktick);
+}
+
+.todo-note--things,
+.todo-hero__note--things,
+.todo-legend__swatch--things {
+    --note: var(--note-things);
+}
+
+.todo-note--anydo,
+.todo-hero__note--anydo,
+.todo-legend__swatch--anydo {
+    --note: var(--note-anydo);
+}
+
+.todo-note--structured,
+.todo-hero__note--structured,
+.todo-legend__swatch--structured {
+    --note: var(--note-structured);
+}
+
+.todo-note--across,
+.todo-hero__note--across,
+.todo-legend__swatch--across {
+    --note: var(--note-across);
+}
+
+/* hero: the blackboard, already covered in notes */
+
+.todo-hero {
+    position: relative;
+}
+
+.todo-hero img {
+    image-rendering: pixelated;
+}
+
+.todo-hero__note {
+    position: absolute;
+    inset-inline-start: var(--x);
+    inset-block-start: var(--y);
+    width: 12%;
+    aspect-ratio: 1;
+    /* two scribbled lines under a sticky strip, drawn as flat blocks to match the pixel art */
+    background:
+        linear-gradient(rgb(51 57 59 / 0.3) 0 0) 25% 48% / 52% 8% no-repeat,
+        linear-gradient(rgb(51 57 59 / 0.3) 0 0) 25% 70% / 36% 8% no-repeat,
+        linear-gradient(rgb(88 70 52 / 0.1) 0 0) top / 100% 18% no-repeat,
+        var(--note);
+    box-shadow: 0 3px 0 rgb(51 57 59 / 0.28);
+    rotate: var(--tilt, 0deg);
+}
+
+.js .todo-hero__note {
+    opacity: 0;
+    scale: 0.4;
+    transition:
+        opacity var(--dur) var(--ease-out),
+        scale var(--dur-slow) var(--ease-spring);
+    transition-delay: var(--in-delay, 0ms);
+}
+
+.js .screen.is-in .todo-hero__note {
+    opacity: 1;
+    scale: 1;
+}
+
+/* Dimah's words */
+
+.todo-say {
+    --chibi-size: clamp(6rem, 12vw, 8rem);
+    --chibi-dip: 2rem;
+    display: grid;
+    justify-items: start;
+}
+
+.todo-say__chibi {
+    --chibi-bg: var(--butter-deep);
+    z-index: 1;
+    width: var(--chibi-size);
+    padding: var(--sp-4);
+    margin-inline-start: var(--sp-6);
+    margin-block-end: calc(var(--chibi-dip) * -1);
+}
+
+.todo-say__panel {
+    padding-block-start: calc(var(--chibi-dip) + var(--sp-3));
+}
+
+.todo-say__panel .saypanel__line + .saypanel__line {
+    margin-block-start: var(--sp-3);
+}
+
+.todo-say--hero {
+    margin-block-end: var(--sp-4);
+}
+
+/* Beside the bubble on a wide screen, like on the home page: its tail points at her. */
+@media (min-width: 62rem) {
+    .todo-say--hero {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        align-items: center;
+        gap: var(--sp-8);
+    }
+
+    .todo-say--hero .todo-say__chibi {
+        margin: 0;
+    }
+
+    .todo-say--hero .todo-say__panel {
+        max-width: 52rem;
+        min-height: 0;
+        padding-block-start: var(--sp-5);
+    }
+}
+
+/* the wall: one column of sticky notes per theme, side by side */
+
+.todo-wall {
+    align-content: start;
+    gap: var(--sp-8);
+    background-color: var(--cork);
+    background-image: radial-gradient(rgb(88 70 52 / 0.09) 1px, transparent 1.5px);
+    background-size: 14px 14px;
+}
+
+/* As wide as the board, so the heading lines up with the first theme. */
+.todo-wall .screen__inner {
+    max-width: none;
+}
+
+.todo-wall__head {
+    display: grid;
+    gap: var(--sp-6) var(--sp-10);
+}
+
+/* Beside the introduction on a wide screen, the legend sits top right of the wall. */
+@media (min-width: 62rem) {
+    .todo-wall__head {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+        align-items: end;
+    }
+
+    .todo-legend {
+        justify-content: flex-end;
+    }
+}
+
+/* What each note colour means: a small post-it beside each app's name. */
+.todo-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    font-family: var(--ff-display);
+    font-size: var(--fs-200);
+    font-weight: 600;
+}
+
+.todo-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+.todo-legend__swatch {
+    width: 0.875rem;
+    height: 0.875rem;
+    background: var(--note);
+    border-radius: 1px 1px 4px 1px;
+    box-shadow: 0 1px 2px rgb(88 70 52 / 0.3);
+}
+
+/* Runs from one edge of the screen to the other, so the theme cut off there shows the wall goes on. */
+.todo-board {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: var(--sp-4) var(--gutter) var(--sp-5);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+/* A styled scrollbar is always drawn, where the system one may hide until it is hovered. */
+.todo-board::-webkit-scrollbar {
+    height: 0.625rem;
+}
+
+.todo-board::-webkit-scrollbar-track {
+    margin: 0 var(--gutter);
+    background: color-mix(in srgb, var(--tan) 45%, transparent);
+    border-radius: var(--r-pill);
+}
+
+.todo-board::-webkit-scrollbar-thumb {
+    background: var(--tan-deep);
+    border-radius: var(--r-pill);
+}
+
+.todo-board::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--tan-deep) 75%, var(--ink));
+}
+
+/* Firefox has no such styling, so it gets a thin scrollbar in the same colours. */
+@supports not selector(::-webkit-scrollbar) {
+    .todo-board {
+        scrollbar-width: thin;
+        scrollbar-color: var(--tan-deep) color-mix(in srgb, var(--tan) 45%, transparent);
+    }
+}
+
+.js .todo-board {
+    cursor: grab;
+}
+
+/* Written by js/components/board-scroller.js while the mouse drags the board. */
+.todo-board[data-dragging] {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.todo-board__track {
+    display: flex;
+    gap: var(--sp-12);
+    width: max-content;
+}
+
+.todo-board__hint {
+    justify-self: end;
+    font-family: var(--ff-display);
+    font-size: var(--fs-200);
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+/* one theme: its name, its notes, then the design question they lead to */
+
+.todo-cluster {
+    --columns: 3;
+    --note-size: 7.25rem;
+    --row-gap: 1.25rem;
+    --column-gap: 1.5rem;
+    --open-size: 15.75rem; /* a little over twice a note */
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    width: calc(var(--columns) * var(--note-size) + (var(--columns) - 1) * var(--column-gap));
+}
+
+/* On a phone two notes a row keep a whole theme's width on screen. */
+@media (max-width: 40rem) {
+    .todo-cluster {
+        --columns: 2;
+    }
+}
+
+.todo-cluster__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 3.5rem;
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--ink);
+    border-radius: var(--r-sm);
+    color: var(--paper);
+    font-size: var(--fs-300);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.todo-cluster__number {
+    color: color-mix(in srgb, var(--paper) 60%, transparent);
+    font-variant-numeric: tabular-nums;
+}
+
+.todo-cluster__notes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), var(--note-size));
+    grid-auto-rows: var(--note-size);
+    gap: var(--row-gap) var(--column-gap);
+}
+
+/* The theme's conclusion comes after its evidence, on a card rather than another note. */
+.todo-cluster__question {
+    display: grid;
+    gap: var(--sp-1);
+    margin-block-start: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--paper);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 75%, transparent);
+    border-radius: var(--r-sm);
+}
+
+.todo-cluster__question .eyebrow {
+    font-size: var(--fs-100);
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+}
+
+.todo-cluster__question p:not(.eyebrow) {
+    font-size: var(--fs-200);
+    line-height: 1.4;
+}
+
+/* a sticky note: a details element, so it opens without JavaScript too */
+
+.todo-note {
+    position: relative;
+    height: 100%;
+}
+
+.todo-note:hover {
+    z-index: 1;
+}
+
+.todo-note[open] {
+    z-index: 2;
+}
+
+/* the small square on the wall */
+.todo-note__face {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 0.875rem var(--sp-2) var(--sp-2);
+    overflow: hidden;
+    background: var(--note, var(--paper));
+    border-radius: 2px 2px var(--r-md) 2px;
+    box-shadow:
+        var(--sh-contact),
+        0 6px 12px -8px rgb(88 70 52 / 0.4);
+    font-size: var(--fs-100);
+    line-height: 1.22;
+    list-style: none;
+    cursor: pointer;
+    translate: var(--x, 0) var(--y, 0);
+    rotate: var(--tilt, 0deg);
+    transition:
+        rotate var(--dur) var(--ease-spring),
+        translate var(--dur) var(--ease-spring),
+        box-shadow var(--dur) var(--ease-out);
+}
+
+.todo-note__face::-webkit-details-marker {
+    display: none;
+}
+
+.todo-note__face:hover,
+.todo-note__face:focus-visible {
+    rotate: 0deg;
+    translate: var(--x, 0) calc(var(--y, 0) - 4px);
+    box-shadow: var(--shadow-lift);
+}
+
+/* the sticky strip along the top */
+.todo-note__face::after,
+.todo-note__open::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.625rem;
+    border-radius: 2px 2px 0 0;
+    background: rgb(88 70 52 / 0.06);
+    pointer-events: none;
+}
+
+/* The same note picked up: bigger, straight, with who said it and the link. It grows from its centre. */
+.todo-note__open {
+    position: absolute;
+    inset-inline-start: calc((var(--note-size) - var(--open-size)) / 2);
+    inset-block-start: calc((var(--note-size) - var(--open-size)) / 2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    width: var(--open-size);
+    height: var(--open-size);
+    padding: var(--sp-5) var(--sp-4) var(--sp-4) var(--sp-5);
+    background: var(--note, var(--paper));
+    border-radius: 2px 2px var(--r-lg) 2px;
+    box-shadow: var(--shadow-lift);
+}
+
+/* A note on an edge of its theme grows away from that edge instead, as js/components/quote-wall.js marks it. */
+.todo-note[data-open-x="start"] .todo-note__open {
+    inset-inline-start: 0;
+}
+
+.todo-note[data-open-x="end"] .todo-note__open {
+    inset-inline: auto 0;
+}
+
+.todo-note[data-open-y="start"] .todo-note__open {
+    inset-block-start: 0;
+}
+
+.todo-note[data-open-y="end"] .todo-note__open {
+    inset-block: auto 0;
+}
+
+.todo-note__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+}
+
+.todo-note__app {
+    font-family: var(--ff-display);
+    font-size: var(--fs-100);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--note-ink-soft);
+}
+
+/* Closing needs JavaScript, so the button only appears with it. */
+.todo-note__close {
+    display: none;
+}
+
+.js .todo-note__close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: calc(var(--sp-2) * -1) calc(var(--sp-2) * -1) 0 0;
+    border-radius: var(--r-pill);
+    color: var(--note-ink-soft);
+    transition: background var(--dur) var(--ease-out);
+}
+
+.todo-note__close:hover {
+    background: rgb(88 70 52 / 0.1);
+}
+
+.todo-note__close svg {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.todo-note__quote p {
+    font-size: var(--fs-400);
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+.todo-note__context,
+.todo-note__source {
+    font-family: var(--ff-display);
+    font-size: var(--fs-100);
+    line-height: 1.35;
+    color: var(--note-ink-soft);
+}
+
+.todo-note__context::before {
+    content: "— ";
+}
+
+/* One line pinned to the bottom of the note: who said it, where, and the link. */
+.todo-note__source {
+    width: fit-content;
+    margin-block-start: auto;
+    font-size: var(--fs-200);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 3px;
+    transition:
+        color var(--dur) var(--ease-out),
+        text-decoration-color var(--dur) var(--ease-out);
+}
+
+.todo-note__source:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+}
+
+/* The site name and its arrow never split, so a long citation wraps after the author. */
+.todo-note__site {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    text-decoration: inherit;
+}
+
+.todo-note__site svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+}
+
+.todo-finding__title {
+    font-size: var(--fs-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .todo-note__face,
+    .todo-note__face:hover,
+    .todo-note__face:focus-visible {
+        rotate: none;
+        translate: var(--x, 0) var(--y, 0);
+    }
+
+    .js .todo-hero__note {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@media print {
+    .todo-board {
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .todo-board__track {
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    .todo-board__hint {
+        display: none;
+    }
+
+    .todo-cluster {
+        break-inside: avoid;
+    }
+
+    .todo-note__face {
+        rotate: none;
+        translate: none;
+        box-shadow: none;
+        border: 1px solid var(--tan);
+    }
+}
